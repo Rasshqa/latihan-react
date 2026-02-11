@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="text/babel">
+      const Header = ({ author }) => {
+        return (
+          <header>
+            <div style={{ backgroundColor: "lightblue", padding: "20px" }}>
+              <center>
+                <h1>ini header Author: {author}</h1>
+              </center>
+            </div>
+          </header>
+        );
+      };
+
+      const Navbar = () => {
+        return (
+          <nav>
+            <div style={{ backgroundColor: "lightgray", padding: "15px" }}>
+              <center>
+                <a href="#">Home</a> | <a href="#">About</a> |{" "}
+                <a href="#">Contact</a>
+              </center>
+            </div>
+          </nav>
+        );
+      };
+
+      const Footer = () => {
+        return (
+          <footer>
+            <div style={{ backgroundColor: "lightgreen", padding: "10px" }}>
+              <center>
+                <p>ini footer &copy; 2026</p>
+              </center>
+            </div>
+          </footer>
+        );
+      };
+
+      const Button = () => {
+        const [count, setCount] = React.useState(0);
+
+        return (
+          <div>
+            <h2 style={{ fontSize: "30px", padding: "10px 20px" }}>
+              Count: {count}
+            </h2>
+            <br></br>
+            <button
+              style={{ fontSize: "20px", padding: "10px 20px" }}
+              onClick={() => {
+                setCount(count + 1);
+              }}
+            >
+              Click Me
+            </button>
+          </div>
+        );
+      };
+      const Rumus = () => {
+        const [sisi, setSisi] = React.useState(0);
+        const [hasil, sethasil] = React.useState(0);
+        const handleClick = () => {
+            sethasil(sisi * sisi);
+        };
+        
+        return (
+          <div>
+            <h1>luas persegi adalah: {hasil}</h1>
+            <label>Masukan Sisi:</label>
+            <input
+              type="text"
+              onChange={(e) => {
+                setSisi(e.target.value);
+              }}
+            ></input>
+            <button onClick={handleClick}>Hitung</button>
+          </div>
+        );
+      };
+
+      const Content = ({ gender }) => {
+        const data = ["Rafa", "jamal", "Udin", "Siti"];
+
+        return (
+          <div style={{ padding: "20px", textAlign: "center" }}>
+            <h1>ini text yang di buat</h1>
+            <br></br>
+            <h2>Gender: {gender ? gender : "ga ada gender"}</h2>
+            <br></br>
+            <a href="https://www.google.com" style={{ fontSize: "50px" }}>
+                ini link Google
+                </a>
+                <br></br>
+                <Button></Button>
+                <br></br>
+            <Rumus></Rumus>
+            <br></br>
+            <h1>Daftar Nama:</h1>
+            <ul>
+              {data.map((nama, index) => {
+                return <li style={{ fontSize: "30px" }}>nama: {nama}</li>;
+              })}
+            </ul>
+          </div>
+        );
+      };
+
+      const HomePage = ({ gender }) => {
+        return (
+          <div>
+            <Header author="Rafa Khadafi"></Header>
+            <Navbar></Navbar>
+            <Content gender={gender}></Content>
+            <Footer></Footer>
+          </div>
+        );
+      };
+
+      ReactDOM.createRoot(document.getElementById("app")).render(
+        <HomePage gender="Pria Matcho"></HomePage>,
+      );
+    </script>
+  </body>
+</html>
